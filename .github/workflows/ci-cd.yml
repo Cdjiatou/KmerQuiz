@@ -1,4 +1,4 @@
-ame: KmerQuiz CI/CD
+name: KmerQuiz CI/CD
 
 on:
   push:
