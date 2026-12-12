@@ -1,41 +1,36 @@
 services:
-  postgres:
+  db:
     image: postgres:16-alpine
-    container_name: camerquiz-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: kamerquizDB
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-monstre}
-    ports:
-      - "5432:5432"
+      POSTGRES_DB: kmerquiz
+      POSTGRES_USER: ${DB_USERNAME:-kmerquiz}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d kamerquizDB"]
-      interval: 5s
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-kmerquiz} -d kmerquiz"]
+      interval: 10s
       timeout: 5s
       retries: 10
 
-  api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: camerquiz-api
+  app:
+    image: ${APP_IMAGE:-kmerquiz:local}
+    build: .
     restart: unless-stopped
     depends_on:
-      postgres:
+      db:
         condition: service_healthy
-    ports:
-      - "8086:8086"
     environment:
-      SPRING_PROFILES_ACTIVE: prod
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/kamerquizDB
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-monstre}
-      JWT_SECRET: ${JWT_SECRET:-dGVzdC1zZWNyZXQta21lcnF1aXotZXN0bGMtMjAyNi1vaw==}
-      JWT_EXPIRATION: 3600000
-      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      DB_URL: jdbc:postgresql://db:5432/kmerquiz
+      DB_USERNAME: ${DB_USERNAME:-kmerquiz}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8086}:8086"
+    volumes:
+      - app-logs:/app/logs
 
 volumes:
-  pgdata:
+  db-data:
+  app-logs:

@@ -1,31 +1,25 @@
-# ── ÉTAPE 1 : Compilation (Build) ────────────────────────────────────────────
-FROM eclipse-temurin:17-jdk-alpine AS build
+# ---------- Étape 1 : construction ----------
+FROM eclipse-temurin:17-jdk AS build
 WORKDIR /app
-
-
-# Copier le wrapper Maven et le pom.xml pour mettre en cache les dépendances
-COPY .mvn/ .mvn
+COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
-RUN chmod +x mvnw && ./mvnw dependency:go-offline -B
+RUN chmod +x mvnw && ./mvnw -B dependency:go-offline
+COPY config/ config/
+COPY src/ src/
+RUN ./mvnw -B package -DskipTests
 
-
-# Copier le code source et générer le JAR (les tests sont lancés avant le build Docker)
-COPY src ./src
-RUN ./mvnw clean package -DskipTests
-
-
-
-# ── ÉTAPE 2 : Exécution (Runtime léger) ──────────────────────────────────────
-FROM eclipse-temurin:17-jre-alpine
+# ---------- Étape 2 : exécution ----------
+FROM eclipse-temurin:17-jre
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --system --uid 1001 kmerquiz \
+    && mkdir -p /app/logs && chown -R kmerquiz /app
 WORKDIR /app
-
-# Sécurité : exécuter l'application avec un utilisateur non-root
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
-USER appuser
-
-# Copier uniquement le JAR généré à l'étape 1
-COPY --from=build /app/target/kmerquiz-0.0.1-SNAPSHOT.jar app.jar
-
+COPY --from=build /app/target/*.jar app.jar
+USER kmerquiz
 EXPOSE 8086
-
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENV SPRING_PROFILES_ACTIVE=prod \
+    JAVA_OPTS="-XX:MaxRAMPercentage=75"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+    CMD curl -fs http://localhost:8086/actuator/health || exit 1
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
