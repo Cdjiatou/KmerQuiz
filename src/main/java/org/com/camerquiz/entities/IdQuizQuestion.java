@@ -3,8 +3,8 @@ package org.com.camerquiz.entities;
 
 import jakarta.persistence.Embeddable;
 import lombok.Data;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+
+
 
 import java.io.Serializable;
 
