@@ -47,11 +47,17 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
 
             Object[] args = {request.getMethod(), request.getRequestURI(), query, status, ms, request.getRemoteAddr()};
 
-            if (status >= 500)      log.error(msg, args);
+            if (status >= 500) {
+                log.error(msg, args);
+            }
 
-            else if (status >= 400) log.warn(msg, args);
+            else if (status >= 400) {
+                log.warn(msg, args);
+            }
 
-            else                    log.info(msg, args);
+            else {
+                log.info(msg, args);
+            }
         }
     }
 

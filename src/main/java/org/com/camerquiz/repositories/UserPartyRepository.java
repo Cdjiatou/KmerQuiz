@@ -16,6 +16,7 @@ public interface UserPartyRepository extends JpaRepository<UserParty, IdUserPart
     @Query("SELECT CASE WHEN COUNT(up) > 0 THEN true ELSE false END FROM UserParty up WHERE up.idUserPart.idUser = :idUser")
     boolean existsByIdUser(@Param("idUser") String idUser);
 
-    @Query("SELECT up FROM UserParty up WHERE up.idUserPart.codePart = :codeParty OR (up.part IS NOT NULL AND up.part.codeParty = :codeParty)")
+    @Query("SELECT up FROM UserParty up WHERE up.idUserPart.codePart = :codeParty "
+            + "OR (up.part IS NOT NULL AND up.part.codeParty = :codeParty)")
     List<UserParty> findUserPartiesByCodeParty(@Param("codeParty") String codeParty);
 }

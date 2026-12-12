@@ -264,7 +264,8 @@ public class UserService implements UserServiceInt {
 
     @Override
     public UserResponseDTO findByPseudo(String pseudo) {
-        User user = userRepository.findUserByPseudo( pseudo).orElseThrow(() -> new RessourceException("Utilisateur introuvable : " + pseudo));
+        User user = userRepository.findUserByPseudo(pseudo)
+                .orElseThrow(() -> new RessourceException("Utilisateur introuvable : " + pseudo));
 
         return userMapper.toDTO(user);
     }

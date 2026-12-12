@@ -4,7 +4,7 @@ import org.com.camerquiz.utils.UserRole;
 import org.com.camerquiz.utils.UserStatus;
 
 import java.util.Date;
-import java.util.List;
+
 
 public record UserResponseDTO(
 
