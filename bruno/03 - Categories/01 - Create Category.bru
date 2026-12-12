@@ -1,0 +1,28 @@
+meta {
+  name: 01 - Create Category
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/categories
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "labelCategory": "Histoire du Cameroun",
+    "description": "Questions sur l'histoire générale, les figures emblématiques et les événements majeurs du Cameroun"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201 && res.getBody() && res.getBody().idCategory) {
+    bru.setVar("categoryId", res.getBody().idCategory);
+  }
+}

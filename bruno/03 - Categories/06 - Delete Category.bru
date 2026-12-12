@@ -1,0 +1,15 @@
+meta {
+  name: 06 - Delete Category
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/categories/:idCategory
+  body: none
+  auth: none
+}
+
+params:path {
+  idCategory: {{categoryId}}
+}

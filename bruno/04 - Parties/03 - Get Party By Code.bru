@@ -1,0 +1,15 @@
+meta {
+  name: 03 - Get Party By Code
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/parties/:codeParty
+  body: none
+  auth: none
+}
+
+params:path {
+  codeParty: {{partyCode}}
+}

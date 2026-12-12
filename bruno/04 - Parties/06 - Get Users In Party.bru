@@ -1,0 +1,15 @@
+meta {
+  name: 06 - Get Users In Party
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/parties/:codeParty/users
+  body: none
+  auth: none
+}
+
+params:path {
+  codeParty: {{partyCode}}
+}

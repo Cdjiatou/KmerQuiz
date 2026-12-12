@@ -1,0 +1,26 @@
+meta {
+  name: 04 - Update Party
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/parties/:codeParty
+  body: json
+  auth: none
+}
+
+params:path {
+  codeParty: {{partyCode}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "maxPlayers": 6,
+    "playStatus": "IN_PROGRESS"
+  }
+}

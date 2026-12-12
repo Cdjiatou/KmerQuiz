@@ -1,0 +1,15 @@
+meta {
+  name: 07 - Delete Party
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/parties/:codeParty
+  body: none
+  auth: none
+}
+
+params:path {
+  codeParty: {{partyCode}}
+}

@@ -1,0 +1,34 @@
+meta {
+  name: 01 - Create User
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/users
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "emailUser": "joueur1@camerquiz.cm",
+    "phoneUser": "690123456",
+    "pseudo": "joueur01",
+    "password": "password123",
+    "avatarUser": "avatar1.png",
+    "userRole": "PLAYER",
+    "userStatus": "ACTIVE",
+    "gainId": null
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201 && res.getBody() && res.getBody().idUser) {
+    bru.setVar("userId", res.getBody().idUser);
+  }
+}

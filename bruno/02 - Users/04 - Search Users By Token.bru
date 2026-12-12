@@ -1,0 +1,15 @@
+meta {
+  name: 04 - Search Users By Token
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/users/search
+  body: none
+  auth: none
+}
+
+params:query {
+  token: joueur
+}

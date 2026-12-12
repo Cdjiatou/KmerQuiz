@@ -1,0 +1,15 @@
+meta {
+  name: 07 - Get User Gains History
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/users/:idUser/gains
+  body: none
+  auth: none
+}
+
+params:path {
+  idUser: {{userId}}
+}

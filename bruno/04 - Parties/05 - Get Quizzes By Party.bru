@@ -1,0 +1,15 @@
+meta {
+  name: 05 - Get Quizzes By Party
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/parties/:codeParty/quizzes
+  body: none
+  auth: none
+}
+
+params:path {
+  codeParty: {{partyCode}}
+}

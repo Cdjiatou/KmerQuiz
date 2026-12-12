@@ -1,0 +1,15 @@
+meta {
+  name: 03 - Search Category By Name
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/categories/search
+  body: none
+  auth: none
+}
+
+params:query {
+  name: Histoire
+}
